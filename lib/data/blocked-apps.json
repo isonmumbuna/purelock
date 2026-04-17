@@ -1,0 +1,343 @@
+{
+  "apps": [
+    {
+      "name": "Pornhub",
+      "packageName": "com.pornhub.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "XVideos",
+      "packageName": "com.xvideos.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "Xnxx",
+      "packageName": "com.xnxx.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "RedTube",
+      "packageName": "com.redtube.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "YouPorn",
+      "packageName": "com.youporn.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "Tube8",
+      "packageName": "com.tube8.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "xHamster",
+      "packageName": "com.xhamster.app",
+      "category": "adult_content",
+      "reason": "Adult video streaming service"
+    },
+    {
+      "name": "Chaturbate",
+      "packageName": "com.chaturbate.app",
+      "category": "adult_webcam",
+      "reason": "Adult webcam streaming service"
+    },
+    {
+      "name": "Cam4",
+      "packageName": "com.cam4.app",
+      "category": "adult_webcam",
+      "reason": "Adult webcam streaming service"
+    },
+    {
+      "name": "MyFreeCams",
+      "packageName": "com.myfreecams.app",
+      "category": "adult_webcam",
+      "reason": "Adult webcam streaming service"
+    },
+    {
+      "name": "Stripchat",
+      "packageName": "com.stripchat.app",
+      "category": "adult_webcam",
+      "reason": "Adult webcam streaming service"
+    },
+    {
+      "name": "CamSoda",
+      "packageName": "com.camsoda.app",
+      "category": "adult_webcam",
+      "reason": "Adult webcam streaming service"
+    },
+    {
+      "name": "OnlyFans",
+      "packageName": "com.onlyfans.app",
+      "category": "adult_content",
+      "reason": "Adult content subscription service"
+    },
+    {
+      "name": "Patreon",
+      "packageName": "com.patreon.app",
+      "category": "adult_content",
+      "reason": "Content subscription service often used for adult content"
+    },
+    {
+      "name": "ManyVids",
+      "packageName": "com.manyvids.app",
+      "category": "adult_content",
+      "reason": "Adult content marketplace"
+    },
+    {
+      "name": "Clips4Sale",
+      "packageName": "com.clips4sale.app",
+      "category": "adult_content",
+      "reason": "Adult content marketplace"
+    },
+    {
+      "name": "AdultFriendFinder",
+      "packageName": "com.adultfriendfinder.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Ashley Madison",
+      "packageName": "com.ashleymadison.app",
+      "category": "adult_dating",
+      "reason": "Adult dating service"
+    },
+    {
+      "name": "Feeld",
+      "packageName": "com.feeld.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "3Fun",
+      "packageName": "com.3fun.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Grindr",
+      "packageName": "com.grindr.app",
+      "category": "adult_dating",
+      "reason": "Dating app often used for adult content"
+    },
+    {
+      "name": "Scruff",
+      "packageName": "com.scruff.app",
+      "category": "adult_dating",
+      "reason": "Dating app often used for adult content"
+    },
+    {
+      "name": "Jack'd",
+      "packageName": "com.jackd.app",
+      "category": "adult_dating",
+      "reason": "Dating app often used for adult content"
+    },
+    {
+      "name": "Hornet",
+      "packageName": "com.hornet.app",
+      "category": "adult_dating",
+      "reason": "Dating app often used for adult content"
+    },
+    {
+      "name": "Squirt",
+      "packageName": "com.squirt.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Growlr",
+      "packageName": "com.growlr.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Scruff",
+      "packageName": "com.scruff.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Xtreme",
+      "packageName": "com.xtreme.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Daddyhunt",
+      "packageName": "com.daddyhunt.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Chaser",
+      "packageName": "com.chaser.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Recon",
+      "packageName": "com.recon.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Papi",
+      "packageName": "com.papi.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Surge",
+      "packageName": "com.surge.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Blued",
+      "packageName": "com.blued.app",
+      "category": "adult_dating",
+      "reason": "Adult dating and hookup service"
+    },
+    {
+      "name": "Tantan",
+      "packageName": "com.tantan.app",
+      "category": "adult_dating",
+      "reason": "Dating app often used for adult content"
+    },
+    {
+      "name": "Tinder",
+      "packageName": "com.tinder.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Bumble",
+      "packageName": "com.bumble.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Hinge",
+      "packageName": "com.hinge.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Match",
+      "packageName": "com.match.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "OkCupid",
+      "packageName": "com.okcupid.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Badoo",
+      "packageName": "com.badoo.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Plenty of Fish",
+      "packageName": "com.pof.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Zoosk",
+      "packageName": "com.zoosk.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Jaumo",
+      "packageName": "com.jaumo.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Lovoo",
+      "packageName": "com.lovoo.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Meetme",
+      "packageName": "com.meetme.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Skout",
+      "packageName": "com.skout.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Tagged",
+      "packageName": "com.tagged.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Hi5",
+      "packageName": "com.hi5.app",
+      "category": "dating",
+      "reason": "Dating app often used for hookups"
+    },
+    {
+      "name": "Snapchat",
+      "packageName": "com.snapchat.app",
+      "category": "social_media",
+      "reason": "Social media app often used for adult content sharing"
+    },
+    {
+      "name": "Instagram",
+      "packageName": "com.instagram.app",
+      "category": "social_media",
+      "reason": "Social media app often used for adult content sharing"
+    },
+    {
+      "name": "TikTok",
+      "packageName": "com.tiktok.app",
+      "category": "social_media",
+      "reason": "Social media app often used for adult content sharing"
+    },
+    {
+      "name": "Telegram",
+      "packageName": "com.telegram.app",
+      "category": "messaging",
+      "reason": "Messaging app often used for adult content sharing"
+    },
+    {
+      "name": "Kik",
+      "packageName": "com.kik.app",
+      "category": "messaging",
+      "reason": "Messaging app often used for adult content sharing"
+    },
+    {
+      "name": "Viber",
+      "packageName": "com.viber.app",
+      "category": "messaging",
+      "reason": "Messaging app often used for adult content sharing"
+    },
+    {
+      "name": "Discord",
+      "packageName": "com.discord.app",
+      "category": "messaging",
+      "reason": "Messaging app often used for adult content sharing"
+    }
+  ],
+  "version": "1.0.0",
+  "lastUpdated": "2024-03-27",
+  "count": 55
+}
