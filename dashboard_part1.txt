@@ -1,0 +1,260 @@
+import React, { useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  RefreshControl,
+  Platform,
+} from "react-native";
+import { Feather } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { router } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
+import { useColors } from "@/hooks/useColors";
+import { useApp } from "@/context/AppContext";
+import { PulseRing } from "@/components/PulseRing";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
+
+function formatCountdown(startedAt: number | null): string {
+  if (!startedAt) return "";
+  const remaining = Math.max(0, 24 * 60 * 60 * 1000 - (Date.now() - startedAt));
+  const h = Math.floor(remaining / 3600000);
+  const m = Math.floor((remaining % 3600000) / 60000);
+  const s = Math.floor((remaining % 60000) / 1000);
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+interface StatCardProps {
+  label: string;
+  value: number;
+  icon: keyof typeof Feather.glyphMap;
+  color: string;
+}
+
+function StatCard({ label, value, icon, color }: StatCardProps) {
+  const colors = useColors();
+  return (
+    <View style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      <View style={[styles.statIcon, { backgroundColor: color + "18" }]}>
+        <Feather name={icon} size={18} color={color} />
+      </View>
+      <AnimatedNumber
+        value={value}
+        style={[styles.statValue, { color: colors.foreground }]}
+      />
+      <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>{label}</Text>
+    </View>
+  );
+}
+
+interface LayerBadgeProps {
+  label: string;
+  active: boolean;
+}
+
+function LayerBadge({ label, active }: LayerBadgeProps) {
+  const colors = useColors();
+  return (
+    <View
+      style={[
+        styles.badge,
+        {
+          backgroundColor: active ? colors.success + "15" : colors.card,
+          borderColor: active ? colors.success + "50" : colors.border,
+        },
+      ]}
+    >
+      <View
+        style={[
+          styles.badgeDot,
+          { backgroundColor: active ? colors.success : colors.mutedForeground + "50" },
+        ]}
+      />
+      <Text
+        style={[
+          styles.badgeText,
+          { color: active ? colors.success : colors.mutedForeground },
+        ]}
+      >
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+const QUICK_ACTIONS = [
+  { label: "Statistics", icon: "bar-chart-2" as const, color: "#0A7EA4", route: "/(tabs)/statistics" },
+  { label: "Settings", icon: "settings" as const, color: "#7C3AED", route: "/(tabs)/settings" },
+  { label: "Focus Mode", icon: "clock" as const, color: "#D97706", route: "/(tabs)/focus" },
+  { label: "Partner", icon: "users" as const, color: "#DB2777", route: "/(tabs)/accountability" },
+];
+
+export default function DashboardScreen() {
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const { settings, stats, stopProtection, cancelStopProtection, refreshStats, protectionActive, focus } = useApp();
+  const [refreshing, setRefreshing] = useState(false);
+  const [countdown, setCountdown] = useState("");
+
+  useEffect(() => {
+    if (!stopProtection.active) return;
+    const interval = setInterval(() => {
+      const c = formatCountdown(stopProtection.startedAt);
+      setCountdown(c);
+      if (c === "00:00:00") cancelStopProtection();
+    }, 1000);
+    setCountdown(formatCountdown(stopProtection.startedAt));
+    return () => clearInterval(interval);
+  }, [stopProtection.active]);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await refreshStats();
+    setRefreshing(false);
+    if (Platform.OS !== "web") await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  };
+
+  const isActive = protectionActive && !stopProtection.active;
+  const statusColor = isActive ? colors.success : colors.destructive;
+
+  return (
+    <ScrollView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={{ paddingBottom: insets.bottom + 100 }}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />
+      }
+    >
+      <View style={styles.statusSection}>
+        <View
+          style={[
+            styles.statusCard,
+            {
+              backgroundColor: isActive ? colors.success + "12" : colors.destructive + "10",
+              borderColor: isActive ? colors.success + "40" : colors.destructive + "30",
+            },
+          ]}
+        >
+          <View style={styles.statusLeft}>
+            <View style={styles.pulseContainer}>
+              {isActive && (
+                <>
+                  <PulseRing color={colors.success} size={64} delay={0} />
+                  <PulseRing color={colors.success} size={64} delay={700} />
+                </>
+              )}
+              <View
+                style={[
+                  styles.statusIconBg,
+                  { backgroundColor: statusColor + "20" },
+                ]}
+              >
+                <Feather
+                  name={isActive ? "shield" : "shield-off"}
+                  size={30}
+                  color={statusColor}
+                />
+              </View>
+            </View>
+
+            <View style={styles.statusText}>
+              <Text style={[styles.statusTitle, { color: statusColor }]}>
+                {isActive ? "Protected" : "Paused"}
+              </Text>
+              {stopProtection.active ? (
+                <Text style={[styles.statusSub, { color: colors.warning }]}>
+                  Resumes in {countdown}
+                </Text>
+              ) : (
+                <Text style={[styles.statusSub, { color: colors.mutedForeground }]}>
+                  {isActive ? "All 5 layers active" : "Protection disabled"}
+                </Text>
+              )}
+            </View>
+          </View>
+
+          <View style={styles.statusRight}>
+            {focus.active && (
+              <View style={[styles.focusBadge, { backgroundColor: colors.primary + "20", borderColor: colors.primary + "40" }]}>
+                <Feather name="clock" size={11} color={colors.primary} />
+                <Text style={[styles.focusText, { color: colors.primary }]}>Focus</Text>
+              </View>
+            )}
+            <View style={[styles.statusDot, { backgroundColor: statusColor }]} />
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>TODAY'S SHIELD REPORT</Text>
+        <View style={styles.statsGrid}>
+          <StatCard label="Sites Blocked" value={stats.blockedWebsites} icon="globe" color="#0A7EA4" />
+          <StatCard label="Searches Filtered" value={stats.blockedSearches} icon="search" color="#7C3AED" />
+          <StatCard label="Images Filtered" value={stats.filteredImages} icon="eye-off" color="#DB2777" />
+          <StatCard label="Apps Blocked" value={stats.blockedApps} icon="smartphone" color="#D97706" />
+        </View>
+      </View>
+
+      <View style={[styles.streakCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <LinearGradient
+          colors={["#0A7EA4", "#7C3AED"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.streakGradient}
+        >
+          <Feather name="zap" size={20} color="#FFFFFF" />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.streakTitle}>{stats.currentStreak ?? 1} Day Streak</Text>
+            <Text style={styles.streakSub}>Keep it up — you're building a new habit</Text>
+          </View>
+          <Text style={styles.streakEmoji}>🔥</Text>
+        </LinearGradient>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>PROTECTION LAYERS</Text>
+        <View style={styles.badgesRow}>
+          <LayerBadge label="DNS Blocking" active={settings.dnsBlocking && isActive} />
+          <LayerBadge label="Keywords" active={settings.keywordFiltering && isActive} />
+          <LayerBadge label="Image AI" active={settings.imageDetection && isActive} />
+          <LayerBadge label="App Guard" active={settings.appBlocking && isActive} />
+          <LayerBadge label="Safe Browser" active={settings.safeBrowser && isActive} />
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.mutedForeground }]}>QUICK ACTIONS</Text>
+        <View style={styles.actionsGrid}>
+          {QUICK_ACTIONS.map((action) => (
+            <TouchableOpacity
+              key={action.label}
+              style={[styles.actionCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+              onPress={() => {
+                if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                router.push(action.route as any);
+              }}
+              activeOpacity={0.75}
+            >
+              <View style={[styles.actionIcon, { backgroundColor: action.color + "18" }]}>
+                <Feather name={action.icon} size={22} color={action.color} />
+              </View>
+              <Text style={[styles.actionLabel, { color: colors.foreground }]}>{action.label}</Text>
+              <Feather name="chevron-right" size={14} color={colors.mutedForeground} />
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  statusSection: { padding: 16, paddingTop: 12 },
+  statusCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
